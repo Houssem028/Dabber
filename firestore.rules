@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /listings/{listingId} {
+      // Public users can view published listings only.
+      allow read: if resource.data.status == "published"
+                  || (request.auth != null && request.auth.uid == resource.data.ownerId);
+
+      // A signed-in user can publish only under their own account.
+      allow create: if request.auth != null
+                    && request.resource.data.ownerId == request.auth.uid
+                    && request.resource.data.status == "published"
+                    && request.resource.data.title is string
+                    && request.resource.data.title.size() > 0
+                    && request.resource.data.title.size() <= 90
+                    && request.resource.data.city is string
+                    && request.resource.data.price is number
+                    && request.resource.data.price > 0;
+
+      // Owners can edit or remove their own listings.
+      allow update, delete: if request.auth != null
+                            && request.auth.uid == resource.data.ownerId
+                            && request.resource.data.ownerId == resource.data.ownerId;
+    }
+  }
+}
