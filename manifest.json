@@ -1,12 +1,22 @@
 {
-  "name": "Dabber — Location",
+  "id": "./",
+  "name": "Dabber — منصة الكراء التونسية",
   "short_name": "Dabber",
+  "description": "اكتشف وانشر إعلانات الكراء في تونس.",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f9fc",
+  "orientation": "portrait",
+  "background_color": "#f6f8fc",
   "theme_color": "#0b2d68",
-  "lang": "fr",
+  "lang": "ar-TN",
+  "dir": "rtl",
   "icons": [
-    {"src":"logo.png","sizes":"512x512","type":"image/png","purpose":"any"}
+    {
+      "src": "./logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
