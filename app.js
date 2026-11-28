@@ -30,8 +30,9 @@
       });
     },
     watchListings(callback) {
-      return this.db.collection("listings").orderBy("createdAt", "desc").limit(100)
-        .onSnapshot(snapshot => callback(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })).filter(item => item.status === "published")));
+      return this.db.collection("listings").where("status", "==", "published")
+        .orderBy("createdAt", "desc").limit(100)
+        .onSnapshot(snapshot => callback(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))));
     }
   };
   window.Dabber.init();
