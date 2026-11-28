@@ -17,10 +17,12 @@ service cloud.firestore {
                     && request.resource.data.price is number
                     && request.resource.data.price > 0;
 
-      // Owners can edit or remove their own listings.
-      allow update, delete: if request.auth != null
-                            && request.auth.uid == resource.data.ownerId
-                            && request.resource.data.ownerId == resource.data.ownerId;
+      // Only the owner can edit or delete their listing.
+      allow update: if request.auth != null
+                    && request.auth.uid == resource.data.ownerId
+                    && request.resource.data.ownerId == resource.data.ownerId;
+      allow delete: if request.auth != null
+                    && request.auth.uid == resource.data.ownerId;
     }
   }
 }
