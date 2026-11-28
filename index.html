@@ -1,550 +1,153 @@
-<!DOCTYPE html>
-<html lang="fr">
+<!doctype html>
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dabber</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f7fb;
-      color: #111827;
-    }
-
-    header {
-      background: #0b2d68;
-      padding: 15px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    header img {
-      width: 100px;
-      max-height: 50px;
-      object-fit: contain;
-    }
-
-    button {
-      border: 0;
-      cursor: pointer;
-    }
-
-    #langBtn {
-      background: white;
-      padding: 10px 15px;
-      border-radius: 20px;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #0b2d68, #1769aa);
-      color: white;
-      padding: 50px 20px;
-      text-align: center;
-    }
-
-    .hero h1 {
-      font-size: 32px;
-      margin: 15px 0;
-    }
-
-    .hero p {
-      max-width: 600px;
-      margin: auto;
-      line-height: 1.6;
-    }
-
-    .search {
-      max-width: 600px;
-      margin: 25px auto 10px;
-      background: white;
-      border-radius: 30px;
-      padding: 6px;
-      display: flex;
-    }
-
-    .search input {
-      flex: 1;
-      border: 0;
-      outline: 0;
-      padding: 12px;
-      font-size: 16px;
-    }
-
-    .search button {
-      background: #0b2d68;
-      color: white;
-      width: 45px;
-      height: 45px;
-      border-radius: 50%;
-    }
-
-    .section {
-      padding: 25px 15px;
-      max-width: 1100px;
-      margin: auto;
-    }
-
-    .section h2 {
-      margin-bottom: 20px;
-    }
-
-    .categories {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-
-    .cat {
-      background: white;
-      padding: 20px 10px;
-      border-radius: 15px;
-      box-shadow: 0 3px 12px rgba(0,0,0,.08);
-      font-size: 15px;
-    }
-
-    .cat span {
-      display: block;
-      font-size: 30px;
-      margin-bottom: 8px;
-    }
-
-    .listings {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 15px;
-    }
-
-    .card {
-      background: white;
-      border-radius: 15px;
-      overflow: hidden;
-      box-shadow: 0 3px 12px rgba(0,0,0,.08);
-    }
-
-    .card-image {
-      height: 150px;
-      background: #e9eef7;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 55px;
-    }
-
-    .card-body {
-      padding: 15px;
-    }
-
-    .card-body h3 {
-      margin: 8px 0;
-    }
-
-    .card-body p {
-      color: #667085;
-    }
-
-    .tag {
-      display: inline-block;
-      background: #e7efff;
-      color: #0b2d68;
-      padding: 5px 9px;
-      border-radius: 10px;
-      font-size: 12px;
-    }
-
-    .bottom {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: white;
-      border-top: 1px solid #ddd;
-      display: flex;
-      justify-content: space-around;
-      padding: 10px;
-    }
-
-    .bottom button {
-      background: none;
-      font-size: 13px;
-    }
-
-    .bottom span {
-      display: block;
-      font-size: 22px;
-    }
-
-    @media(max-width:700px) {
-
-      .categories {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .listings {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .hero h1 {
-        font-size: 25px;
-      }
-
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b2d68">
+  <meta name="description" content="Dabber — منصة تونسية للكراء بين الأشخاص.">
+  <title>Dabber | اكري وكرّي بكل سهولة</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./logo.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
 </head>
-
 <body>
-
-<header>
-
-  <img src="logo.png" alt="Dabber">
-
-  <button id="langBtn">
-    العربية 🇹🇳
-  </button>
-
-</header>
-
-
-<section class="hero">
-
-  <div id="eyebrow">
-    Trouvez • Louez • Profitez
-  </div>
-
-  <h1 id="title">
-    Tout ce dont vous avez besoin, à louer.
-  </h1>
-
-  <p id="description">
-    Trouvez facilement des logements, voitures, équipements et bien plus près de chez vous.
-  </p>
-
-  <div class="search">
-
-    <input
-      id="searchInput"
-      type="search"
-      placeholder="Que cherchez-vous à louer ?">
-
-    <button id="searchBtn">
-      🔍
-    </button>
-
-  </div>
-
-  <div>
-    📍 Près de vous • Tunis
-  </div>
-
-</section>
-
-
-<section class="section">
-
-  <h2 id="categoriesTitle">
-    Catégories
-  </h2>
-
-  <div
-    class="categories"
-    id="categories">
-  </div>
-
-</section>
-
-
-<section class="section">
-
-  <h2 id="listingsTitle">
-    Annonces populaires
-  </h2>
-
-  <div
-    class="listings"
-    id="listings">
-  </div>
-
-</section>
-
-
-<nav class="bottom">
-
-  <button>
-    <span>⌂</span>
-    Accueil
-  </button>
-
-  <button id="bottomSearch">
-    <span>⌕</span>
-    Recherche
-  </button>
-
-  <button id="addBtn">
-    <span>＋</span>
-    Publier
-  </button>
-
-  <button>
-    <span>♡</span>
-    Favoris
-  </button>
-
-  <button>
-    <span>♙</span>
-    Compte
-  </button>
-
-</nav>
-
-
-<script>
-
-const categories = [
-
-  ["🏠", "Logements", "سكن"],
-  ["🚗", "Voitures", "سيارات"],
-  ["🛋️", "Meubles", "أثاث"],
-  ["🛠️", "Matériel", "معدات"],
-  ["📱", "Électronique", "إلكترونيات"],
-  ["🎉", "Événementiel", "مناسبات"],
-  ["👗", "Mode", "أزياء"],
-  ["📦", "Autres", "أخرى"]
-
-];
-
-
-const listings = [
-
-  ["🏠", "Appartement moderne", "Tunis", "80 DT / nuit", "Logements", "سكن"],
-
-  ["🚗", "SUV confortable", "Tunis", "180 DT / jour", "Voitures", "سيارات"],
-
-  ["🛠️", "Perceuse professionnelle", "Ariana", "25 DT / jour", "Matériel", "معدات"],
-
-  ["🛋️", "Salon complet", "Ben Arous", "50 DT / jour", "Meubles", "أثاث"]
-
-];
-
-
-let arabic = false;
-
-
-function showCategories() {
-
-  const box =
-    document.getElementById("categories");
-
-  box.innerHTML = "";
-
-  categories.forEach(item => {
-
-    const button =
-      document.createElement("button");
-
-    button.className = "cat";
-
-    button.innerHTML = `
-      <span>${item[0]}</span>
-      <b>${arabic ? item[2] : item[1]}</b>
-    `;
-
-    button.onclick = () => {
-
-      document.getElementById("searchInput").value =
-        arabic ? item[2] : item[1];
-
-      search();
-
-    };
-
-    box.appendChild(button);
-
-  });
-
-}
-
-
-function showListings(data = listings) {
-
-  const box =
-    document.getElementById("listings");
-
-  box.innerHTML = "";
-
-  data.forEach(item => {
-
-    const card =
-      document.createElement("article");
-
-    card.className = "card";
-
-    card.innerHTML = `
-
-      <div class="card-image">
-        ${item[0]}
-      </div>
-
-      <div class="card-body">
-
-        <div class="tag">
-          ${arabic ? item[5] : item[4]}
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Dabber"><img src="./logo.png" alt="Dabber"></a>
+    <div class="top-actions">
+      <button class="lang-btn" id="langBtn">Français</button>
+      <button class="account-btn" id="accountBtn">دخول / حساب جديد</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow" id="eyebrow">من تونس للتوانسة 🇹🇳</span>
+        <h1 id="heroTitle">الحاجة اللي تلوج عليها… تلقاها للكراء</h1>
+        <p id="heroText">اكتشف عروض الكراء من ناس قريبين ليك، أو انشر حاجتك وخلي غيرك ينتفع بيها.</p>
+        <div class="search">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="شنوّة تحب تكرّي؟">
+          <button id="searchBtn" aria-label="بحث">بحث</button>
         </div>
-
-        <h3>
-          ${item[1]}
-        </h3>
-
-        <p>
-          📍 ${item[2]}
-        </p>
-
-        <strong>
-          ${item[3]}
-        </strong>
-
+        <div class="location" id="locationText">🏙️ في كامل تونس</div>
       </div>
+    </section>
 
-    `;
+    <section class="section">
+      <div class="section-head"><h2 id="categoriesTitle">اكتشف حسب التصنيف</h2></div>
+      <div class="categories" id="categories"></div>
+    </section>
 
-    box.appendChild(card);
+    <section class="section listings-section">
+      <div class="section-head">
+        <h2 id="listingsTitle">أحدث إعلانات الكراء</h2>
+        <span class="result-count" id="resultCount"></span>
+      </div>
+      <div class="listings" id="listings"><div class="empty">جاري تحميل الإعلانات…</div></div>
+    </section>
+  </main>
 
-  });
+  <nav class="bottom-nav" aria-label="التنقل">
+    <button class="active" id="homeNav"><span>⌂</span><small id="homeLabel">الرئيسية</small></button>
+    <button id="searchNav"><span>⌕</span><small id="searchLabel">بحث</small></button>
+    <button class="add" id="addNav"><span>＋</span><small id="addLabel">انشر</small></button>
+    <button id="accountNav"><span>♙</span><small id="profileLabel">حسابي</small></button>
+  </nav>
 
-}
+  <div class="modal hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeAuth" aria-label="إغلاق">×</button>
+      <h2 id="authTitle">مرحبا بيك في Dabber</h2>
+      <p id="authHint">سجّل الدخول أو أنشئ حسابًا باش تنشر إعلانك.</p>
+      <form id="authForm">
+        <label for="email" id="emailLabel">البريد الإلكتروني</label>
+        <input id="email" type="email" autocomplete="email" required>
+        <label for="password" id="passwordLabel">كلمة السر</label>
+        <input id="password" type="password" minlength="6" autocomplete="current-password" required>
+        <button class="primary-btn" id="loginSubmit" type="submit">دخول</button>
+      </form>
+      <button class="text-btn" id="switchAuth">ما عندكش حساب؟ أنشئ حساب</button>
+      <p class="form-message" id="authMessage"></p>
+    </div>
+  </div>
 
+  <div class="toast hidden" id="toast"></div>
 
-function search() {
-
-  const value =
-    document
-      .getElementById("searchInput")
-      .value
-      .toLowerCase();
-
-  if (!value) {
-
-    showListings();
-
-    return;
-
-  }
-
-  const result =
-    listings.filter(item =>
-
-      item.join(" ")
-        .toLowerCase()
-        .includes(value)
-
-    );
-
-  showListings(result);
-
-}
-
-
-document
-  .getElementById("searchBtn")
-  .onclick = search;
-
-
-document
-  .getElementById("searchInput")
-  .addEventListener(
-    "keydown",
-    event => {
-
-      if (event.key === "Enter") {
-        search();
-      }
-
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="./firebase-config.js"></script>
+  <script src="./app.js"></script>
+  <script>
+  (() => {
+    const $ = id => document.getElementById(id);
+    let lang = localStorage.getItem("dabberLang") || "ar";
+    let creating = false, allListings = [], stopWatch = null;
+    const cats = [
+      ["🏠","سكن","Logement"],["🚗","سيارات","Véhicules"],["🛋️","أثاث","Meubles"],
+      ["🛠️","معدات","Matériel"],["📱","إلكترونيات","Électronique"],["🎉","مناسبات","Événementiel"],
+      ["👗","أزياء","Mode"],["📦","أخرى","Autres"]
+    ];
+    const words = {
+      ar:{hero:"الحاجة اللي تلوج عليها… تلقاها للكراء",desc:"اكتشف عروض الكراء من ناس قريبين ليك، أو انشر حاجتك وخلي غيرك ينتفع بيها.",cats:"اكتشف حسب التصنيف",list:"أحدث إعلانات الكراء",search:"شنوّة تحب تكرّي؟",login:"دخول / حساب جديد",home:"الرئيسية",find:"بحث",add:"انشر",profile:"حسابي",all:"في كامل تونس",empty:"ما فماش إعلانات توّة. كن أوّل واحد ينشر إعلان!",setup:"التطبيق جاهز للربط بقاعدة البيانات. يلزم إعداد Firebase حتى تظهر الإعلانات المشتركة.",failed:"تعذّر تحميل الإعلانات. راجع إعدادات Firebase.",price:"د.ت",per:"لليوم"},
+      fr:{hero:"Ce que vous cherchez, à louer près de chez vous",desc:"Découvrez des offres de location ou publiez votre annonce pour la partager avec toute la Tunisie.",cats:"Explorer par catégorie",list:"Dernières annonces",search:"Que cherchez-vous à louer ?",login:"Connexion / Inscription",home:"Accueil",find:"Recherche",add:"Publier",profile:"Compte",all:"Partout en Tunisie",empty:"Aucune annonce pour le moment. Soyez le premier !",setup:"L’application est prête à être connectée. Firebase doit être configuré pour partager les annonces.",failed:"Impossible de charger les annonces. Vérifiez Firebase.",price:"DT",per:"par jour"}
+    };
+    const t = key => words[lang][key] || key;
+    function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3500);}
+    function setLang(){
+      document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+      $("langBtn").textContent=lang==="ar"?"Français":"العربية";
+      $("heroTitle").textContent=t("hero");$("heroText").textContent=t("desc");
+      $("categoriesTitle").textContent=t("cats");$("listingsTitle").textContent=t("list");
+      $("searchInput").placeholder=t("search");$("accountBtn").textContent=t("login");
+      $("homeLabel").textContent=t("home");$("searchLabel").textContent=t("find");
+      $("addLabel").textContent=t("add");$("profileLabel").textContent=t("profile");$("locationText").textContent="🏙️ "+t("all");
+      renderCats();renderListings(allListings);
     }
-  );
-
-
-document
-  .getElementById("bottomSearch")
-  .onclick = () => {
-
-    document
-      .getElementById("searchInput")
-      .focus();
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-
-  };
-
-
-document
-  .getElementById("addBtn")
-  .onclick = () => {
-
-    window.location.href =
-      "ajouter.html";
-
-  };
-
-
-document
-  .getElementById("langBtn")
-  .onclick = () => {
-
-    arabic = !arabic;
-
-    document.documentElement.lang =
-      arabic ? "ar" : "fr";
-
-    document.documentElement.dir =
-      arabic ? "rtl" : "ltr";
-
-    document.getElementById("langBtn").textContent =
-      arabic ? "Français 🇫🇷" : "العربية 🇹🇳";
-
-    document.getElementById("eyebrow").textContent =
-      arabic
-        ? "إبحث • اكري • استمتع"
-        : "Trouvez • Louez • Profitez";
-
-    document.getElementById("title").textContent =
-      arabic
-        ? "كل ما تحتاجه، للكراء."
-        : "Tout ce dont vous avez besoin, à louer.";
-
-    document.getElementById("description").textContent =
-      arabic
-        ? "إلقى بسهولة شقق، سيارات، معدات وحاجات أكثر قريبة ليك."
-        : "Trouvez facilement des logements, voitures, équipements et bien plus près de chez vous.";
-
-    document.getElementById("categoriesTitle").textContent =
-      arabic ? "التصنيفات" : "Catégories";
-
-    document.getElementById("listingsTitle").textContent =
-      arabic ? "إعلانات مميزة" : "Annonces populaires";
-
-    document.getElementById("searchInput").placeholder =
-      arabic
-        ? "شنوّة تحب تكرّي؟"
-        : "Que cherchez-vous à louer ?";
-
-    showCategories();
-    showListings();
-
-  };
-
-
-showCategories();
-showListings();
-
-</script>
-
+    function renderCats(){
+      $("categories").replaceChildren();
+      cats.forEach((c,i)=>{const b=document.createElement("button");b.className="cat";b.innerHTML="<span>"+c[0]+"</span><b></b>";b.querySelector("b").textContent=c[lang==="ar"?1:2];b.onclick=()=>{$("searchInput").value=c[lang==="ar"?1:2];filter();};$("categories").append(b);});
+    }
+    function renderListings(items){
+      const box=$("listings");box.replaceChildren();$("resultCount").textContent=items.length;
+      if(!items.length){const e=document.createElement("div");e.className="empty";e.textContent=t("empty");box.append(e);return;}
+      items.forEach(item=>{
+        const card=document.createElement("article");card.className="card";
+        const media=document.createElement("div");media.className="card-image";
+        if(item.imageUrl){const img=document.createElement("img");img.src=item.imageUrl;img.alt=item.title||"Dabber listing";img.loading="lazy";media.append(img);}else{media.textContent=item.emoji||"📦";}
+        const body=document.createElement("div");body.className="card-body";
+        const tag=document.createElement("span");tag.className="tag";tag.textContent=item.category||"Autres";
+        const title=document.createElement("h3");title.textContent=item.title||"Annonce Dabber";
+        const city=document.createElement("p");city.textContent="📍 "+(item.city||"Tunisie");
+        const price=document.createElement("strong");price.textContent=(item.price||"—")+" "+t("price")+" / "+(item.period||t("per"));
+        body.append(tag,title,city,price);card.append(media,body);box.append(card);
+      });
+    }
+    function filter(){
+      const q=$("searchInput").value.trim().toLocaleLowerCase();
+      renderListings(allListings.filter(x=>[x.title,x.category,x.city,x.description].join(" ").toLocaleLowerCase().includes(q)));
+    }
+    function openAuth(){$("authModal").classList.remove("hidden");$("authMessage").textContent="";}
+    function closeAuth(){$("authModal").classList.add("hidden");}
+    $("langBtn").onclick=()=>{lang=lang==="ar"?"fr":"ar";localStorage.setItem("dabberLang",lang);setLang();};
+    $("searchBtn").onclick=filter;$("searchInput").addEventListener("input",filter);
+    $("searchNav").onclick=()=>{$("searchInput").focus();window.scrollTo({top:0,behavior:"smooth"});};
+    $("homeNav").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+    $("addNav").onclick=()=>{if(!window.Dabber?.user){openAuth();toast(lang==="ar"?"سجّل الدخول أولاً باش تنشر إعلانك":"Connectez-vous pour publier.");return;}location.href="./ajouter.html";};
+    $("accountBtn").onclick=$("accountNav").onclick=openAuth;
+    $("closeAuth").onclick=closeAuth;$("authModal").onclick=e=>{if(e.target===$("authModal"))closeAuth();};
+    $("switchAuth").onclick=()=>{creating=!creating;$("authTitle").textContent=creating?(lang==="ar"?"إنشاء حساب جديد":"Créer un compte"):(lang==="ar"?"مرحبا بيك في Dabber":"Bienvenue sur Dabber");$("loginSubmit").textContent=creating?(lang==="ar"?"إنشاء الحساب":"Créer le compte"):(lang==="ar"?"دخول":"Connexion");$("switchAuth").textContent=creating?(lang==="ar"?"عندك حساب؟ سجّل الدخول":"Déjà inscrit ? Connexion"):(lang==="ar"?"ما عندكش حساب؟ أنشئ حساب":"Pas de compte ? Inscription");};
+    $("authForm").onsubmit=async e=>{e.preventDefault();if(!window.Dabber?.ready){$("authMessage").textContent=t("setup");return;}const email=$("email").value,password=$("password").value;try{if(creating)await Dabber.signUp(email,password);else await Dabber.signIn(email,password);closeAuth();toast(lang==="ar"?"تم تسجيل الدخول":"Connexion réussie");}catch(err){$("authMessage").textContent=err.message;}};
+    document.addEventListener("dabber-auth",e=>{if(e.detail){$("accountBtn").textContent=e.detail.email||t("profile");}else{$("accountBtn").textContent=t("login");}});
+    setLang();
+    if(window.Dabber?.ready){
+      stopWatch=Dabber.watchListings(items=>{allListings=items;filter();});
+    }else{
+      allListings=[];renderListings([]);
+      const note=document.createElement("p");note.className="setup-note";note.textContent=t("setup");$("listings").append(note);
+    }
+  })();
+  </script>
 </body>
 </html>
